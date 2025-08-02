@@ -15,32 +15,32 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
 def test_model_loading():
     """Test if models can be loaded properly"""
-    print("🔍 Testing Model Loading...")
+    print("Testing Model Loading...")
     try:
         with open('random_forest.pkl', 'rb') as f:
             rf_model = pickle.load(f)
         with open('logistic_regression.pkl', 'rb') as f:
             lr_model = pickle.load(f)
-        print("✅ Models loaded successfully")
+        print("Models loaded successfully")
         return True
     except Exception as e:
-        print(f"❌ Model loading failed: {e}")
+        print(f"Model loading failed: {e}")
         return False
 
 def test_data_loading():
     """Test if dataset can be loaded"""
-    print("🔍 Testing Data Loading...")
+    print("Testing Data Loading...")
     try:
         df = pd.read_csv("Extended_StudentsPerformance.csv")
-        print(f"✅ Data loaded successfully - {len(df)} rows, {len(df.columns)} columns")
+        print(f"Data loaded successfully - {len(df)} rows, {len(df.columns)} columns")
         return True
     except Exception as e:
-        print(f"❌ Data loading failed: {e}")
+        print(f"Data loading failed: {e}")
         return False
 
 def test_prediction():
     """Test if prediction works with correct features"""
-    print("🔍 Testing Prediction...")
+    print("Testing Prediction...")
     try:
         with open('random_forest.pkl', 'rb') as f:
             rf_model = pickle.load(f)
@@ -51,15 +51,15 @@ def test_prediction():
         prediction = rf_model.predict(test_features)[0]
         confidence = max(rf_model.predict_proba(test_features)[0])
         
-        print(f"✅ Prediction successful - Result: {prediction}, Confidence: {confidence:.2%}")
+        print(f"Prediction successful - Result: {prediction}, Confidence: {confidence:.2%}")
         return True
     except Exception as e:
-        print(f"❌ Prediction failed: {e}")
+        print(f"Prediction failed: {e}")
         return False
 
 def test_question_generation():
     """Test question generation for all test types and difficulties"""
-    print("🔍 Testing Question Generation...")
+    print("Testing Question Generation...")
     
     # Import the function from app.py
     try:
@@ -73,20 +73,20 @@ def test_question_generation():
                 try:
                     questions = generate_questions(difficulty, test_type)
                     if questions:
-                        print(f"✅ {test_type} - {difficulty}: {len(questions)} questions generated")
+                        print(f"OK {test_type} - {difficulty}: {len(questions)} questions generated")
                     else:
-                        print(f"❌ {test_type} - {difficulty}: No questions generated")
+                        print(f"FAIL {test_type} - {difficulty}: No questions generated")
                 except Exception as e:
-                    print(f"❌ {test_type} - {difficulty}: Error - {e}")
+                    print(f"FAIL {test_type} - {difficulty}: Error - {e}")
         
         return True
     except Exception as e:
-        print(f"❌ Question generation test failed: {e}")
+        print(f"Question generation test failed: {e}")
         return False
 
 def test_learning_resources():
     """Test if learning resources are properly structured"""
-    print("🔍 Testing Learning Resources...")
+    print("Testing Learning Resources...")
     
     try:
         from app import LEARNING_RESOURCES
@@ -99,20 +99,20 @@ def test_learning_resources():
                 for difficulty in difficulties:
                     if difficulty in LEARNING_RESOURCES[test_type]:
                         resources = LEARNING_RESOURCES[test_type][difficulty]
-                        print(f"✅ {test_type} - {difficulty}: {len(resources)} resources")
+                        print(f"OK {test_type} - {difficulty}: {len(resources)} resources")
                     else:
-                        print(f"❌ {test_type} - {difficulty}: Missing resources")
+                        print(f"FAIL {test_type} - {difficulty}: Missing resources")
             else:
-                print(f"❌ {test_type}: Missing from resources")
+                print(f"FAIL {test_type}: Missing from resources")
         
         return True
     except Exception as e:
-        print(f"❌ Learning resources test failed: {e}")
+        print(f"Learning resources test failed: {e}")
         return False
 
 def test_app_structure():
     """Test if app structure is correct"""
-    print("🔍 Testing App Structure...")
+    print("Testing App Structure...")
     
     required_files = [
         'app.py',
@@ -129,13 +129,13 @@ def test_app_structure():
         if not os.path.exists(file):
             missing_files.append(file)
         else:
-            print(f"✅ {file} exists")
+            print(f"OK {file} exists")
     
     if missing_files:
-        print(f"❌ Missing files: {missing_files}")
+        print(f"Missing files: {missing_files}")
         return False
     else:
-        print("✅ All required files present")
+        print("All required files present")
         return True
 
 def main():
@@ -159,19 +159,19 @@ def main():
             result = test_func()
             results.append((test_name, result))
         except Exception as e:
-            print(f"❌ {test_name} test crashed: {e}")
+            print(f"FAIL {test_name} test crashed: {e}")
             results.append((test_name, False))
     
     # Summary
     print(f"\n{'='*60}")
-    print("📊 TEST SUMMARY")
+    print("TEST SUMMARY")
     print("=" * 60)
     
     passed = 0
     total = len(results)
     
     for test_name, result in results:
-        status = "✅ PASS" if result else "❌ FAIL"
+        status = "PASS" if result else "FAIL"
         print(f"{test_name}: {status}")
         if result:
             passed += 1
@@ -179,10 +179,10 @@ def main():
     print(f"\nOverall: {passed}/{total} tests passed")
     
     if passed == total:
-        print("🎉 All tests passed! App should work properly.")
+        print("All tests passed! App should work properly.")
         return True
     else:
-        print("⚠️ Some tests failed. Please check the issues above.")
+        print("Some tests failed. Please check the issues above.")
         return False
 
 if __name__ == "__main__":
