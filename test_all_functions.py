@@ -140,7 +140,7 @@ def test_app_structure():
 
 def main():
     """Run all tests"""
-    print("🧠 Learning Disability Detection App - Comprehensive Test Suite")
+    print("Learning Disability Detection App - Comprehensive Test Suite")
     print("=" * 60)
     
     tests = [
